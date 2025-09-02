@@ -13,7 +13,7 @@ function ExpenseContainer() {
     
 
     try {
-      const response = await fetch("http://localhost:5050/add", {
+      const response = await fetch("https://expensetrackerbackend-42hc.onrender.com/add", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title,amount })
@@ -28,7 +28,7 @@ function ExpenseContainer() {
   }  
 async function getExpense(){
   try {
-      const response = await fetch("http://localhost:5050")
+      const response = await fetch("https://expensetrackerbackend-42hc.onrender.com")
        
 
       const result = await response.json()
@@ -45,7 +45,7 @@ useEffect(()=>{
     setExpense(expense.filter((item) => item.id !== id))
     
     try {
-      const response = await fetch(`http://localhost:5050/delete/${id}`, {
+      const response = await fetch(`https://expensetrackerbackend-42hc.onrender.com/delete/${id}`, {
         method: "DELETE",
        
       })
